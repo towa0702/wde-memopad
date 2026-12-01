@@ -1,0 +1,14 @@
+
+<p>
+  <strong>Profile Photo:</strong>
+  <% face = @user.face %>
+  <% if face && face.content_type =~ /^image\/(png|jpeg|gif)$/ %>
+    <%= image_tag faces_face_path(id: face.id),
+        alt: face.name,
+        style: "max-width: 80px; max-height: 80px; width: auto; height: auto;" %>
+  <% else %>
+    <%= image_tag "default_face.png",
+        alt: "No Photo",
+        style: "max-width: 80px; max-height: 80px; width: auto; height: auto;" %>
+  <% end %>
+</p>

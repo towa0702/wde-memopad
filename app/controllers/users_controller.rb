@@ -17,6 +17,7 @@ class UsersController < ApplicationController
 
   # GET /users/1/edit
   def edit
+    @face = @user.face || @user.build_face
   end
 
   # POST /users or /users.json

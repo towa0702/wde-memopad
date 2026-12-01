@@ -1,14 +1,32 @@
-<% content_for :title, "Editing user" %>
 
-<h1>Editing user</h1>
+<% content_for :title, "Edit Profile" %>
+
+<h1>Edit Profile</h1>
+
+<% if session[:back_to_home] %>
+  Welcome to our Memo Site!<br />
+  First, register your
+  <span class="text-primary">Handle Name</span>!<br />
+<% end %>
+
+<%= render "show_face" %>
 
 <%= render "form", user: @user %>
 
 <br>
 
 <div>
-  <% if not session[:back_to_home] %>
-    <%= link_to "Show this user", @user %> |
-    <%= link_to "Back to users", users_path %>
-  <% end %>
+  <%= link_to "Show Profile", @user %> |
+  <%= link_to "Back", memos_path %>
 </div>
+
+<hr />
+
+<%= form_with model: @face, url: faces_update_path,
+    method: :put do |f| %>
+  <div class="field">
+    Profile Photo:
+    <%= f.file_field :upload %>
+  </div>
+  <div><%= f.submit "Upload Photo" %></div>
+<% end %>

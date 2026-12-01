@@ -1,0 +1,11 @@
+
+<h1>Register Face Photo</h1>
+
+<%= form_with model: @face, url: faces_update_path, method: :put do |f| %>
+  <h2>User: <%= @user.handle_name %></h2>
+  <div class="field">
+    Profile Photo:
+    <%= f.file_field :upload %>
+  </div>
+  <div><%= f.submit "Update" %></div>
+<% end %>

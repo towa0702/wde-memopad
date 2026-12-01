@@ -10,11 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_27_051616) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_043301) do
   create_table "categories", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "faces", force: :cascade do |t|
+    t.binary "content"
+    t.string "content_type"
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["user_id"], name: "index_faces_on_user_id", unique: true
   end
 
   create_table "memos", force: :cascade do |t|
@@ -36,4 +46,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_27_051616) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "faces", "users"
 end
